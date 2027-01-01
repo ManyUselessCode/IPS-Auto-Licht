@@ -4,7 +4,7 @@ Symcon-Modul „AutoLicht“ für Licht mit KNX und den Modi Auto, An und Aus. E
 
 ## Modi
 
-- **Auto:** Präsenz schaltet die Lampen an, mit Helligkeitssensor nur, wenn es dunkler als die Schwelle ist. Melden alle Melder keine Präsenz mehr, gehen die Lampen aus. Ohne Melder schaltet Auto nichts.
+- **Auto:** Präsenz schaltet die Lampen an, mit Helligkeitssensor nur, wenn es dunkler als die Schwelle ist. Melden alle Melder keine Präsenz mehr, gehen die Lampen aus. Ohne Melder schaltet Auto nichts. Lampen mit „Helligkeit ignorieren“ schaltet Präsenz auch an, wenn es hell ist.
 - **An:** Lampen an, nach der Dauer zurück auf Auto. Die Dauer läuft auch über einen Symcon-Neustart weiter.
 - **Aus:** Lampen aus, die Melder werden ignoriert.
 
@@ -36,3 +36,7 @@ Die LEDs zeigen den Modus: Auto Blau, An Grün, Aus Rot.
 ## Voraussetzung
 
 KNX-DPT-Instanzen: DPT 1 für Lampen, Taster, Melder und Jung-LEDs, DPT 5 für MDT-LEDs, DPT 9 für die Helligkeit. Schalten und Status sind getrennte Instanzen.
+
+## Tests
+
+`php -d disable_functions=time,microtime tests/test.php`

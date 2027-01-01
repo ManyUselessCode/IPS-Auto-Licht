@@ -311,8 +311,22 @@ class AutoLicht extends IPSModule
             }
         }
         if ($praesenz) {
-            if ($this->Dunkel() && !$this->IstAn()) {
-                $this->Schalten(true, 'Auto an: Präsenz');
+            // Lampen mit "Helligkeit ignorieren" gehen immer an, die übrigen nur, wenn es dunkel ist
+            $immer = [];
+            $beiDunkel = [];
+            foreach ($this->Liste('Lampen') as $lampe) {
+                if ($lampe['Immer'] ?? false) {
+                    $immer[] = $lampe;
+                } else {
+                    $beiDunkel[] = $lampe;
+                }
+            }
+            $an = $this->IstAn($immer) ? [] : $immer;
+            if ($this->Dunkel() && !$this->IstAn($beiDunkel)) {
+                $an = array_merge($an, $beiDunkel);
+            }
+            if (count($an) > 0) {
+                $this->Schalten(true, 'Auto an: Präsenz', $an);
             }
         } elseif ($this->IstAn()) {
             $this->Schalten(false, 'Auto aus: keine Präsenz');
@@ -339,13 +353,13 @@ class AutoLicht extends IPSModule
         return (float) GetValue($helligkeit) < $this->ReadPropertyFloat('Schwelle');
     }
 
-    private function Schalten(bool $wert, string $grund = ''): void
+    private function Schalten(bool $wert, string $grund = '', ?array $lampen = null): void
     {
         $this->SetBuffer('Befehl', (string) time());
         if ($grund != '') {
             $this->SetValue('Grund', $grund);
         }
-        foreach ($this->Liste('Lampen') as $lampe) {
+        foreach ($lampen ?? $this->Liste('Lampen') as $lampe) {
             if (!@KNX_WriteDPT1($lampe['SchaltenID'], $wert)) {
                 $this->LogMessage('Schalten fehlgeschlagen: ' . $lampe['SchaltenID'], KL_ERROR);
             }
@@ -450,9 +464,9 @@ class AutoLicht extends IPSModule
         return isset(self::MODUS_NAME[$modus]) ? $modus : self::MODUS_AUTO;
     }
 
-    private function IstAn(): bool
+    private function IstAn(?array $lampen = null): bool
     {
-        foreach ($this->Liste('Lampen') as $lampe) {
+        foreach ($lampen ?? $this->Liste('Lampen') as $lampe) {
             if (IPS_VariableExists($lampe['StatusID']) && GetValueBoolean($lampe['StatusID'])) {
                 return true;
             }

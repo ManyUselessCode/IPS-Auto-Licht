@@ -9,7 +9,8 @@
       "delete": true,
       "columns": [
         { "caption": "Schalten (Instanz)", "name": "SchaltenID", "width": "50%", "add": 0, "edit": { "type": "SelectInstance" } },
-        { "caption": "Status (Variable)", "name": "StatusID", "width": "auto", "add": 0, "edit": { "type": "SelectVariable" } }
+        { "caption": "Status (Variable)", "name": "StatusID", "width": "auto", "add": 0, "edit": { "type": "SelectVariable" } },
+        { "caption": "Helligkeit ignorieren", "name": "Immer", "width": "180px", "add": false, "edit": { "type": "CheckBox" } }
       ]
     },
     {
@@ -47,7 +48,7 @@
         { "type": "NumberSpinner", "name": "Schwelle", "caption": "Einschalten unter", "suffix": "lx", "minimum": 0, "digits": 0 },
         {
           "type": "Label",
-          "caption": "Mit Helligkeit schaltet Präsenz nur ein, wenn es dunkler als die Schwelle ist. Ohne Helligkeit schaltet Präsenz immer ein."
+          "caption": "Mit Helligkeit schaltet Präsenz nur ein, wenn es dunkler als die Schwelle ist. Ohne Helligkeit schaltet Präsenz immer ein, ebenso Lampen mit \"Helligkeit ignorieren\"."
         }
       ]
     },
