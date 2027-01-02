@@ -31,7 +31,7 @@ Die LEDs zeigen den Modus: Auto Blau, An Grün, Aus Rot.
 
 - Der Zustand kommt immer aus den Status-Variablen, nie aus den Schalten-Instanzen.
 - Schaltet jemand die Lampen von außen, bleibt der Modus, „Grund“ sagt „von Extern“.
-- Beim Symcon-Start liest das Modul Status, Melder und Helligkeit, setzt die LEDs und prüft im Modus Auto die Präsenz.
+- Nach dem Symcon-Start wartet das Modul auf den Anstoß `IPS_RequestAction(ID, "Startzustand", 0)` aus einem Skript, das vorher alle Werte gelesen hat. Kommt er nicht, startet es nach 5 bis 6 Minuten selbst. Dann liest das Modul Status, Melder und Helligkeit, setzt die LEDs und prüft im Modus Auto die Präsenz.
 
 ## Voraussetzung
 

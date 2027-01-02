@@ -134,5 +134,28 @@ foreach ([null, []] as $alt) {
     gleich(count(an($k)), 3, $t . ', ohne Helligkeitssensor: alle');
 }
 
+// Anstoß von außen nach dem Start: sofort prüfen, ohne selbst zu lesen, einmal je Start
+$k = aufbau([], 50.0);
+$m = Sym::$module[$k['M']];
+$gelesen = 0;
+foreach (['DeckeSt', 'SpiegelSt', 'RadioSt', 'Melder'] as $n) {
+    Sym::$lesbar[$k[$n]] = function () use (&$gelesen): void { $gelesen++; };
+}
+$m->MessageSink(0, 0, IPS_KERNELMESSAGE, [KR_READY]);
+SetValue(Sym::wert($k['Melder']), true);
+Sym::$post = [];
+Sym::weiter(290);
+gleich(an($k), [], 'nach dem Start fünf Minuten auf den Anstoß warten');
+$m->RequestAction('Startzustand', 0);
+Sym::weiter(2);
+gleich([count(an($k)), $gelesen], [3, 0], 'Anstoß: Licht nach Präsenz, ohne zu lesen');
+$ab = count(Sym::$telegramme);
+$m->RequestAction('Startzustand', 0);
+Sym::weiter(400);
+gleich([Sym::gesendet($ab), $gelesen], [[], 0], 'der Anstoß wirkt nur einmal, der eigene Start entfällt');
+$m->MessageSink(0, 0, IPS_KERNELMESSAGE, [KR_READY]);
+Sym::weiter(370);
+gleich($gelesen, 4, 'ohne Anstoß liest das Modul nach 5 bis 6 Minuten selbst');
+
 echo $anzahl . ' Prüfungen, ' . $fehler . " Fehler\n";
 exit($fehler ? 1 : 0);
